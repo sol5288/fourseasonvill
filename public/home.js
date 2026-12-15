@@ -11,6 +11,31 @@ function fade(element) {
   }
 }
 
+// 사진을 바꿀 때 새 사진을 받는 동안 이전 사진이 그대로 남아 보이지 않도록 로딩 상태를 표시한다.
+const waiting = new WeakSet();
+function settle(img) {
+  const box = img.parentElement;
+  if (img.complete && img.naturalWidth) {
+    box.classList.remove('is-loading');
+    return;
+  }
+  box.classList.add('is-loading');
+  if (waiting.has(img)) return;
+  waiting.add(img);
+  const done = () => {
+    img.removeEventListener('load', done);
+    img.removeEventListener('error', done);
+    waiting.delete(img);
+    box.classList.remove('is-loading');
+    fade(img);
+  };
+  img.addEventListener('load', done);
+  img.addEventListener('error', done);
+}
+function preload(...sources) {
+  for (const src of sources) if (src) new Image().src = src;
+}
+
 function onSwipe(element, change) {
   let start = null;
   element.addEventListener('touchstart', event => {
@@ -119,6 +144,8 @@ function showPhoto(next, animate = true) {
   const image = photos[currentPhoto];
   categories.forEach(tab => pressed(tab, tab.dataset.room === image.room));
   stage.src = image.src;
+  settle(stage);
+  preload(photos[mod(currentPhoto + 2, photos.length)].src, photos[mod(currentPhoto - 2, photos.length)].src);
   stage.alt = image.caption + ' 연출 사진';
   one('.photo-open').setAttribute('aria-label', image.caption + ' 원본 사진 보기');
   one('.caption').textContent = image.caption;
@@ -193,6 +220,7 @@ function showPlan(index, animate = true) {
   one('.level-copy h3').textContent = item.title;
   one('.level-copy p').textContent = item.text;
   planImage.src = item.src;
+  settle(planImage);
   planImage.alt = item.caption;
   pins.replaceChildren();
   for (const [x,y,label,file] of item.pins) {
@@ -249,11 +277,22 @@ function showField(next) {
   pressed(fieldThumbs[index], true);
   const item = fieldPhotos[index];
   fieldImage.src = item.src;
+  settle(fieldImage);
+  preloadField();
   fieldImage.alt = item.caption;
   one('.field-caption .count').textContent = two(index + 1)+' / '+two(fieldPhotos.length);
   one('.field-label').textContent = item.caption;
   fade(fieldImage);
 }
+function preloadField() {
+  preload(fieldPhotos[mod(fieldIndex + 1, fieldPhotos.length)].src, fieldPhotos[mod(fieldIndex - 1, fieldPhotos.length)].src);
+}
+// 첫 사진이 화면 가까이 와서 받아진 뒤에 앞뒤 사진을 미리 받는다.
+if (fieldImage.complete && fieldImage.naturalWidth) preloadField();
+else fieldImage.addEventListener('load', preloadField, {once:true});
+// 평면도도 첫 장을 받은 뒤 다른 층을 미리 받는다.
+if (planImage.complete && planImage.naturalWidth) preload(plans[1].src);
+else planImage.addEventListener('load', () => preload(plans[1].src), {once:true});
 const requestedField = new URLSearchParams(location.search).get('field');
 const requestedIndex = fieldPhotos.findIndex(item => item.file === requestedField);
 if (requestedIndex > 0) showField(requestedIndex);
@@ -282,6 +321,10 @@ function changeView(next, original = false) {
   const entry = selection[viewing];
   zoom(false);
   photoTour.display(entry, original);
+  settle(large);
+  if (selection.length > 1) {
+    preload(selection[mod(viewing + 1, selection.length)].src, selection[mod(viewing - 1, selection.length)].src);
+  }
   one('.view-actions .count').textContent = two(viewing + 1)+' / '+two(selection.length);
   for (const [i, button] of Array.from(film.children).entries()) {
     pressed(button, i === viewing);

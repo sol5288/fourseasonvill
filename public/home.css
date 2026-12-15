@@ -335,3 +335,17 @@ footer div { font-size:13px; line-height:1.9; color:#ffefe2; }
 .top svg { transform:rotate(-90deg); }
 
 .questions summary:hover { color:var(--clay); }
+
+/* 사진을 받는 동안: 0.15초가 지나도 아직이면 이전 사진을 흐리게 하고 로딩 표시를 띄운다 */
+.is-loading > img { animation:photo-wait .2s .15s both; }
+.is-loading::after {
+  content:""; position:absolute; inset:0; z-index:3; margin:auto; width:40px; height:40px; box-sizing:border-box;
+  border-radius:50%; border:3px solid rgba(255,255,255,.32); border-top-color:#fff; background:rgba(30,22,14,.45);
+  pointer-events:none; opacity:0; animation:photo-spin .8s linear infinite, photo-show .2s .15s forwards;
+}
+@keyframes photo-wait { to { opacity:.18; } }
+@keyframes photo-spin { to { rotate:360deg; } }
+@keyframes photo-show { to { opacity:1; } }
+@media (prefers-reduced-motion: reduce) {
+  .is-loading::after { animation:photo-show .2s .15s forwards; }
+}
