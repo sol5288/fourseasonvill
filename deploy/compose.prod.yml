@@ -1,0 +1,34 @@
+# 포시즌 사이트 운영 compose (doc/사내-서버-배포-가이드.md) — Windows + Docker Desktop(WSL2).
+# 도메인 · TLS 는 사내 NPM(Nginx Proxy Manager) 서버가 끝내고 이 PC 의 포트로 넘긴다.
+#
+#   (관리자 PowerShell)
+#   docker compose -f C:\service\fourseason\deploy\compose.prod.yml up -d --build --wait
+#
+# - 이미지 태그는 두지 않는다. 새 판은 git pull → up --build, 되돌리기는 옛 커밋으로 checkout → up --build
+# - 비밀 값이 없어 .env 가 필요 없다. 포트를 바꿀 때만 deploy\.env 에 WEB_PORT=… 를 둔다
+name: fourseason
+
+x-logging: &logging
+  driver: json-file
+  options:
+    max-size: 10m
+    max-file: '5'
+
+services:
+  web:
+    build:
+      context: ..
+      dockerfile: deploy/web.Dockerfile
+    image: fourseason-web
+    restart: unless-stopped
+    ports:
+      # NPM 이 다른 PC 라 모든 주소에 연다 — Windows 방화벽으로 NPM 주소에서만 받는다. 띄우기 전에 방화벽부터 (가이드 4절)
+      - '0.0.0.0:${WEB_PORT:-26700}:80'
+    # 사이트 파일은 이미지 안에 있어 컨테이너가 쓸 곳은 nginx 임시 폴더뿐이다
+    read_only: true
+    tmpfs:
+      - /var/cache/nginx
+      - /var/run
+      - /tmp
+    mem_limit: 128m
+    logging: *logging

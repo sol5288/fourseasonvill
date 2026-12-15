@@ -1,0 +1,4 @@
+# 이미지에는 사이트 파일과 nginx 설정만 넣는다 (deploy/web.Dockerfile)
+*
+!public/
+!deploy/nginx/
