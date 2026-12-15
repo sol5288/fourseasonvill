@@ -1,0 +1,40 @@
+/* 01  함렛 × Marcellus */
+@font-face{font-family:Print8;src:url('../edition9/fonts/kr/08.woff2');font-weight:750;font-display:swap}
+@font-face{font-family:Digits5;src:url('../edition9/fonts/en/05.woff2');font-weight:400;font-display:swap}
+[data-print="01"]{--head:Print8,Wanted,sans-serif;--weight:750;--numbers:Digits5,Manrope,sans-serif;--nw:400}
+/* 02  고운바탕 × DM Serif Display */
+@font-face{font-family:Print2;src:url('../edition9/fonts/kr/02.woff2');font-weight:400;font-display:swap}
+@font-face{font-family:Digits8;src:url('../edition9/fonts/en/08.woff2');font-weight:400;font-display:swap}
+[data-print="02"]{--head:Print2,Wanted,sans-serif;--weight:400;--numbers:Digits8,Manrope,sans-serif;--nw:400}
+/* 03  검은고딕 × Archivo Black */
+@font-face{font-family:Print3;src:url('../edition9/fonts/kr/03.woff2');font-weight:400;font-display:swap}
+@font-face{font-family:Digits3;src:url('../edition9/fonts/en/03.woff2');font-weight:400;font-display:swap}
+[data-print="03"]{--head:Print3,Wanted,sans-serif;--weight:400;--numbers:Digits3,Manrope,sans-serif;--nw:400}
+/* 04  프리텐다드 × Barlow Condensed */
+@font-face{font-family:Print1;src:url('../edition9/fonts/kr/01.woff2');font-weight:700;font-display:swap}
+@font-face{font-family:Digits6;src:url('../edition9/fonts/en/06.woff2');font-weight:700;font-display:swap}
+[data-print="04"]{--head:Print1,Wanted,sans-serif;--weight:700;--numbers:Digits6,Manrope,sans-serif;--nw:700}
+/* 05  나눔고딕코딩 × Space Grotesk */
+@font-face{font-family:Print9;src:url('../edition9/fonts/kr/09.woff2');font-weight:400;font-display:swap}
+@font-face{font-family:Digits4;src:url('../edition9/fonts/en/04.woff2');font-weight:500;font-display:swap}
+[data-print="05"]{--head:Print9,Wanted,sans-serif;--weight:400;--numbers:Digits4,Manrope,sans-serif;--nw:500}
+/* 06  고운돋움 × Fraunces */
+@font-face{font-family:Print7;src:url('../edition9/fonts/kr/07.woff2');font-weight:400;font-display:swap}
+@font-face{font-family:Digits2;src:url('../edition9/fonts/en/02.woff2');font-weight:600;font-display:swap}
+[data-print="06"]{--head:Print7,Wanted,sans-serif;--weight:400;--numbers:Digits2,Manrope,sans-serif;--nw:600}
+/* 07  송명 × Syne */
+@font-face{font-family:Print5;src:url('../edition9/fonts/kr/05.woff2');font-weight:400;font-display:swap}
+@font-face{font-family:Digits7;src:url('../edition9/fonts/en/07.woff2');font-weight:800;font-display:swap}
+[data-print="07"]{--head:Print5,Wanted,sans-serif;--weight:400;--numbers:Digits7,Manrope,sans-serif;--nw:800}
+/* 08  도현 × Unbounded */
+@font-face{font-family:Print6;src:url('../edition9/fonts/kr/06.woff2');font-weight:400;font-display:swap}
+@font-face{font-family:Digits9;src:url('../edition9/fonts/en/09.woff2');font-weight:500;font-display:swap}
+[data-print="08"]{--head:Print6,Wanted,sans-serif;--weight:400;--numbers:Digits9,Manrope,sans-serif;--nw:500}
+/* 09  원티드 산스 × Manrope */
+@font-face{font-family:Print10;src:url('../edition9/fonts/kr/10.woff2');font-weight:400;font-display:swap}
+@font-face{font-family:Digits1;src:url('../edition9/fonts/en/01.woff2');font-weight:700;font-display:swap}
+[data-print="09"]{--head:Print10,Wanted,sans-serif;--weight:400;--numbers:Digits1,Manrope,sans-serif;--nw:700}
+/* 10  IBM Plex Sans KR × Outfit */
+@font-face{font-family:Print4;src:url('../edition9/fonts/kr/04.woff2');font-weight:500;font-display:swap}
+@font-face{font-family:Digits10;src:url('../edition9/fonts/en/10.woff2');font-weight:400;font-display:swap}
+[data-print="10"]{--head:Print4,Wanted,sans-serif;--weight:500;--numbers:Digits10,Manrope,sans-serif;--nw:400}

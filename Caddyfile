@@ -4,7 +4,7 @@
     tls {$EMAIL}
 
     # Do not cache HTML documents
-    @htmlFiles path *.html
+    @htmlFiles path / *.html
     header @htmlFiles Cache-Control "no-cache, no-store, must-revalidate"
 
     # Basic hardening headers
@@ -20,10 +20,17 @@
     respond @hiddenFiles 404
 
     # Static asset caching
-    @staticAssets {
-        path *.css *.js *.png *.jpg *.jpeg *.gif *.webp *.svg *.ico *.woff *.woff2
+    # CSS/JS are referenced with ?v= query strings, so they can be cached long.
+    @versionedAssets {
+        path *.css *.js
     }
-    header @staticAssets Cache-Control "public, max-age=2592000, immutable"
+    header @versionedAssets Cache-Control "public, max-age=2592000, immutable"
+
+    # Images and fonts may be replaced under the same file name; keep cache shorter.
+    @mediaAssets {
+        path *.png *.jpg *.jpeg *.gif *.webp *.svg *.ico *.woff *.woff2
+    }
+    header @mediaAssets Cache-Control "public, max-age=604800"
 
     file_server
 }

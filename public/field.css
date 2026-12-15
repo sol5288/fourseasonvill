@@ -1,0 +1,127 @@
+.bulletin a[href="#construction"] { margin-left:auto; margin-right:clamp(20px,3vw,56px); color:var(--pine); }
+@media (min-width:901px) and (max-width:1320px) {
+  .mast { gap:2vw; }
+  .mast nav { gap:1.5vw; }
+}
+@media (min-width:901px) and (max-width:975px) {
+  .mast { font-size:14px; }
+  .mast nav { gap:1.3vw; }
+  .mast .book { gap:12px; padding-inline:16px; font-size:14px; }
+}
+
+#construction {
+  display:grid;
+  grid-template-columns:minmax(0,1.85fr) minmax(0,1fr);
+  grid-template-rows:auto auto;
+  grid-template-areas:"photo heading" "photo index";
+  align-items:center;
+  column-gap:clamp(36px,5.2vw,104px);
+  padding-block:clamp(58px,6.1vw,112px);
+  background:#edeae1;
+  color:var(--pine);
+}
+.field-heading { grid-area:heading; align-self:end; padding-bottom:clamp(24px,2.8vw,52px); }
+.field-heading time,.field-group h3 {
+  font:var(--note); display:flex; align-items:center; gap:14px;
+}
+.field-heading time { color:var(--clay); }
+.field-heading time::before { content:""; width:34px; height:1px; background:currentColor; }
+.field-heading h2 {
+  font-size:clamp(44px,4.7vw,88px); line-height:1.22;
+  margin:clamp(14px,1.25vw,22px) 0;
+}
+.field-heading p { color:var(--smoke); font-size:clamp(15px,1.15vw,20px); line-height:1.85; }
+.field-photo { grid-area:photo; min-width:0; }
+.field-open {
+  display:block; position:relative; width:100%; aspect-ratio:1.46; overflow:hidden;
+  cursor:zoom-in; touch-action:pan-y pinch-zoom; background:#dad6cc;
+}
+.field-open img,.field-thumb img { height:100%; object-fit:cover; }
+.field-photo figcaption,.field-caption { display:flex; align-items:center; }
+.field-photo figcaption { justify-content:space-between; margin-top:16px; gap:12px; }
+.field-caption { color:var(--ink); font-size:16px; gap:20px; }
+.field-caption .count { color:var(--clay); }
+.field-photo .arrows .circle { border-color:#1a3a2a59; }
+.field-photo .arrows .circle:hover { background:var(--pine); color:var(--cream); }
+.field-index { grid-area:index; align-self:start; }
+.field-group h3 { margin:0 0 12px; }
+.field-group h3::after { content:""; flex:1; height:1px; background:#1a3a2a38; }
+.field-group + .field-group { margin-top:clamp(22px,2vw,36px); }
+.field-strip { display:grid; grid-template-columns:repeat(5,1fr); gap:clamp(8px,.8vw,16px); }
+.field-thumb { position:relative; width:100%; aspect-ratio:1.16; min-width:0; min-height:44px; overflow:hidden; }
+.field-thumb img { position:absolute; inset:0; }
+/* Three wide interiors, then three portrait rooms and the wide entry view. */
+[data-field="finish"] { grid-template-columns:repeat(15,minmax(0,1fr)); grid-auto-rows:1fr; }
+[data-field="finish"] .field-thumb { grid-column:span 3; align-self:stretch; }
+[data-field="finish"] .field-thumb:nth-child(-n+3) { grid-column:span 5; aspect-ratio:16/9; }
+[data-field="finish"] .field-thumb:last-child { grid-column:span 6; aspect-ratio:auto; }
+.field-thumb[aria-pressed="true"] { outline:2px solid var(--pine); outline-offset:3px; }
+.field-thumb:focus-visible { box-shadow:0 0 0 3px var(--honey); }
+
+/* Keep the same tonality on the contact sheet, the main photograph and the zoomed view. */
+img[src$="/concrete.webp"] { filter:saturate(.85) contrast(.97) brightness(1.04); }
+img[src$="/site-lane.webp"] { filter:sepia(.1) saturate(.83) brightness(1.045) contrast(.97); object-position:54% 52%; }
+img[src$="/lifting.webp"] { filter:none; object-position:35% 77%; }
+img[src$="/crew.webp"] { filter:brightness(1.12) contrast(.9) saturate(.87); }
+img[src$="/formwork.webp"] { filter:saturate(.72) contrast(.96); }
+img[src*="/living.webp"] { object-position:42% 52%; }
+img[src*="/kitchen.webp"] { object-position:34% 52%; }
+img[src*="/terrace-room.webp"] { object-position:50% 56%; }
+img[src*="/dressing.webp"] { object-position:50% 66%; }
+.field-thumb img[src*="/platform.webp"] { object-position:50% 60%; }
+.field-open img[src*="/platform.webp"] { object-position:50% 47%; }
+.field-open img[src*="/entrance.webp"] { object-position:29% 55%; }
+
+@media(min-width:721px) and (max-width:1100px) {
+  #construction { grid-template-columns:1.55fr minmax(254px,1fr); column-gap:4vw; }
+  .field-heading p { font-size:14px; }
+  .field-open { aspect-ratio:1.24; }
+  .field-group + .field-group { margin-top:18px; }
+}
+@media(max-width:850px) {
+  .field-heading br { display:none; }
+  .field-heading p { text-wrap:pretty; }
+  .field-photo .circle { width:44px; height:44px; }
+  .field-caption { gap:12px; font-size:14px; }
+  .field-caption .count { font-size:13px; }
+}
+@media(max-width:720px) {
+  .bulletin a[href="#construction"] { margin-inline:auto; }
+  #construction {
+    grid-template-columns:minmax(0,1fr); grid-template-rows:auto;
+    grid-template-areas:"heading" "photo" "index"; row-gap:20px; padding-block:34px 48px;
+  }
+  .field-heading { display:flex; flex-wrap:wrap; align-items:baseline; justify-content:space-between; padding:0; }
+  .field-heading h2 { order:-1; font-size:clamp(36px,10vw,48px); margin:0; }
+  .field-heading time { gap:8px; font-size:14px; }
+  .field-heading time::before { width:20px; }
+  .field-heading p { flex:0 0 100%; font-size:clamp(14px,3.9vw,16px); line-height:1.7; margin-top:14px; }
+  .field-heading br { display:block; }
+  .field-open { aspect-ratio:1.5; }
+  .field-photo figcaption { margin-top:12px; }
+  .field-caption { display:grid; gap:2px; line-height:1.4; }
+  .field-group h3 { margin-bottom:10px; }
+  .field-strip { gap:10px; }
+  .field-thumb { aspect-ratio:1.32; }
+}
+@media(max-width:480px) {
+  .field-open { aspect-ratio:1.32; }
+  .field-month { display:none; }
+}
+@media(max-width:380px) {
+  .bulletin a svg { display:none; }
+  .field-caption { font-size:13px; }
+}
+@media(prefers-reduced-motion:no-preference) {
+  .field-open img,.field-thumb img { transition:transform .85s var(--ease); }
+  .field-open:hover img,.field-thumb:hover img { transform:scale(1.032); }
+  .field-heading.arrived { animation:appear .75s var(--ease) backwards; }
+  .field-photo.arrived .field-open { animation:field-print .9s var(--ease) backwards; }
+  .field-photo.arrived figcaption { animation:fade .55s ease .32s backwards; }
+  .field-index.arrived .field-group { animation:appear .6s var(--ease) .1s backwards; }
+  .field-index.arrived .field-group + .field-group { animation-delay:.22s; }
+}
+@keyframes field-print {
+  from { clip-path:inset(0 0 90%); opacity:.4; }
+  to { clip-path:inset(0); opacity:1; }
+}

@@ -1,0 +1,146 @@
+/* All entrance effects end on the regular layout. Leave native controls,
+   gallery transitions and the day/night crossfade in control afterwards. */
+[data-type] {position:relative}
+.typing-caret {
+  position:absolute;top:0;left:0;width:1.5px;height:.96em;
+  background:var(--clay);pointer-events:none;opacity:0;
+}
+#terrace {overflow:clip}
+
+@media screen and (prefers-reduced-motion:no-preference) {
+  .scroll-scenes :is([data-reveal],[data-arrive]):not(.arrived):not(:focus-within) {opacity:0}
+  :is(.figures,.partner-logos,.categories,.archive-links,.level-copy,.pins,.nearby,.notices-list) {
+    & > :nth-child(2) {--step:1}
+    & > :nth-child(3) {--step:2}
+    & > :nth-child(4) {--step:3}
+    & > :nth-child(5) {--step:4}
+    & > :nth-child(6) {--step:5}
+  }
+
+  /* The terrace follows the indoor photo as the second line arrives. */
+  .bulletin.arrived {animation:ink-across .72s var(--ease) backwards}
+  .portrait.arrived .styled {
+    animation:open-window 1.1s var(--ease) backwards;
+  }
+  .portrait.arrived .styled img {animation:window-view 1.55s var(--ease) backwards}
+  .portrait.arrived .terrace-print {animation:appear .96s var(--ease) .32s backwards}
+  .portrait.arrived figcaption {animation:fade .58s ease .49s backwards}
+  .lede.arrived .house-seal {animation:fade .72s ease backwards}
+  .lede.arrived h2 {animation:lift-type .84s var(--ease) .08s backwards}
+  .lede.arrived h2 span {animation:lift-type .9s var(--ease) .22s backwards}
+  .lede.arrived p,.lede.arrived .intro-links {animation:appear .78s var(--ease) .35s backwards}
+  .figures.arrived>div {animation:number-up .64s var(--ease) calc(.14s + var(--step,0) * .075s) backwards}
+  .partners.arrived .partner-logos img {animation:fade .65s ease calc(var(--step,0) * .1s) backwards}
+  .partners.arrived :is(p,a) {animation:fade .65s ease .22s backwards}
+
+  /* Gallery — separate the adjacent frames from the middle exposure. */
+  .room-header.arrived h2 {animation:gallery-title .95s var(--ease) backwards}
+  .room-header.arrived button {animation:fade .65s ease .25s backwards}
+  .categories.arrived button,.archive-links.arrived button {
+    animation:side-note .6s var(--ease) calc(var(--step,0) * .055s) backwards;
+  }
+  .stage.arrived .photo-open {animation:expand-center .98s var(--ease) backwards}
+  .stage.arrived .neighbor {animation:slide-print .94s var(--ease) .14s backwards}
+  .stage.arrived .previous {--offset-x:9%}
+  .stage.arrived .upcoming {--offset-x:-9%}
+  .stage.arrived figcaption {animation:fade .62s ease .38s backwards}
+
+  /* Video — bring the title and player into the light without a cover. */
+  #video.arrived h2 {animation:side-note .62s var(--ease) backwards}
+  #video.arrived figcaption a {animation:fade .65s ease .18s backwards}
+  #video.arrived iframe {animation:projection .95s ease backwards}
+
+  /* Floor plan — a moving drafting line, then the room markers. */
+  .plan-lede {position:relative}
+  .plan-lede.arrived::after {
+    content:"";position:absolute;bottom:-1px;left:0;right:0;height:1px;background:var(--accent);
+    opacity:0;transform-origin:left;animation:measure 1.12s var(--ease) backwards;pointer-events:none;
+  }
+  .plan-lede.arrived h2 {animation:ink-across .76s var(--ease) backwards}
+  .plan-lede.arrived .floors {animation:fade .54s ease .18s backwards}
+  .level-copy.arrived>div:first-child {animation:number-up .76s var(--ease) backwards}
+  .level-copy.arrived :is(h3,p,.pin-key) {animation:side-note .68s var(--ease) calc(var(--step,0) * .092s) backwards}
+  .floor-figure.arrived .plan-open {animation:draw-plan .96s cubic-bezier(.22,.6,.24,1) backwards}
+  .floor-figure.arrived [data-pin] svg {
+    animation:map-point .51s cubic-bezier(.2,.9,.3,1.2) calc(.4s + var(--step,0) * .07s) backwards;
+  }
+  .floor-figure.arrived figcaption,.village-photo.arrived figcaption {animation:fade .57s ease .35s backwards}
+
+  /* Terrace — a slow change in exposure, then the sun's arc. */
+  #terrace.arrived>img {animation:terrace-view 1.85s cubic-bezier(.18,.68,.22,1) backwards}
+  #terrace.arrived::after {
+    content:"";position:absolute;inset:0;z-index:-1;background:var(--night);pointer-events:none;
+    opacity:0;animation:expose 1.4s ease-out backwards;
+  }
+  #terrace.arrived h2 {animation:horizon-type 1.32s var(--ease) .1s backwards}
+  #terrace.arrived .terrace-head p {animation:fade .85s ease .36s backwards}
+  .sundial.arrived .skyline {animation:ink-across 1.1s var(--ease) backwards}
+  .sundial.arrived .time {animation:fade .65s ease .2s backwards}
+
+  /* Village — reveal the roofs on a diagonal, keeping the counts fixed. */
+  .master.arrived .imprint,.master.arrived>p {animation:fade .74s ease .1s backwards}
+  .master.arrived h2 {animation:lift-type .82s var(--ease) backwards}
+  .units.arrived i {
+    transform-origin:bottom left;
+    animation:roof .48s var(--ease) calc(var(--step) * .032s) backwards;
+  }
+  .units.arrived+.key span {animation:fade .65s ease .27s backwards}
+  .village-photo.arrived button {animation:site-model 1.08s var(--ease) backwards}
+
+  /* Arrival — open out to a panorama, then locate the landmarks. */
+  .visit-photo.arrived button {animation:panorama 1.08s var(--ease) backwards}
+  .visit-photo.arrived img {animation:window-view 1.55s var(--ease) backwards}
+  .directions.arrived h2 {animation:side-note .7s var(--ease) backwards}
+  .directions.arrived :is(.location,.route,small) {animation:fade .72s ease .15s backwards}
+  .nearby.arrived>div {animation:route-row .63s var(--ease) calc(var(--step,0) * .072s) backwards}
+  #visit-map.arrived .area-tabs {animation:fade .5s ease backwards}
+  #visit-map.arrived .area-aerial img {animation:aerial-view .98s var(--ease) backwards}
+  #visit-map.arrived .landmark {
+    transform-origin:var(--pin) calc(100% + var(--stem));
+    animation:locate .62s var(--ease) .46s backwards;
+  }
+  #visit-map.arrived .school {animation-delay:.62s}
+  #visit-map.arrived .area-note {animation:fade .7s ease .22s backwards}
+
+  /* Notice index and closing contact. */
+  #notice.arrived h2 {animation:fade .6s ease backwards}
+  #notice.arrived details {animation:ink-across .75s var(--ease) calc(var(--step,0) * .12s) backwards}
+  #contact.arrived .contact {animation:fade .65s ease backwards}
+  #contact.arrived .dial {animation:lift-type .82s var(--ease) .1s backwards}
+  #contact.arrived .dial svg {animation:point-out .75s var(--ease) .4s backwards}
+  #contact.arrived .kakao {animation:fade .59s ease .32s backwards}
+
+}
+@keyframes appear {from {opacity:0;translate:0 16px}}
+@keyframes side-note {from {opacity:0;translate:-18px 0}}
+@keyframes route-row {from {opacity:0;translate:12px 0}}
+@keyframes ink-across {from {clip-path:inset(-3px 100% -3px 0)} to {clip-path:inset(-3px -3px)}}
+@keyframes open-window {
+  from {clip-path:inset(0 0 96% 0 round 0 0 55% 0);opacity:.25}
+  to {clip-path:inset(0 round 0)}
+}
+@keyframes window-view {from {scale:1.09;translate:0 3%}}
+@keyframes lift-type {
+  from {opacity:0;clip-path:inset(0 -.1em 97%);translate:0 .48em}
+  to {clip-path:inset(-.13em)}
+}
+@keyframes number-up {
+  from {opacity:0;clip-path:inset(0 0 100%);translate:0 28%}
+  to {clip-path:inset(-.08em)}
+}
+@keyframes gallery-title {from {opacity:0;translate:-4vw 0;scale:.96 1}}
+@keyframes expand-center {from {clip-path:inset(0 46%);opacity:.3} to {clip-path:inset(0)}}
+@keyframes slide-print {from {translate:var(--offset-x) 0;opacity:0}}
+@keyframes projection {from {opacity:.12}}
+@keyframes measure {0% {scale:0 1;opacity:.8} 70% {scale:1;opacity:.8} 100% {scale:1;opacity:0}}
+@keyframes draw-plan {from {clip-path:polygon(0 0,0 0,-40% 100%,0 100%)} to {clip-path:polygon(0 0,140% 0,100% 100%,0 100%)}}
+@keyframes map-point {from {opacity:0;scale:.25;rotate:-50deg}}
+@keyframes terrace-view {from {scale:1.085;translate:0 -2%}}
+@keyframes expose {from {opacity:.82} to {opacity:0}}
+@keyframes horizon-type {from {opacity:0;translate:0 .26em;scale:.91}}
+@keyframes roof {from {opacity:0;scale:.38;translate:0 28%}}
+@keyframes site-model {from {opacity:0;translate:0 5%;scale:.935}}
+@keyframes panorama {from {clip-path:inset(46% 0)} to {clip-path:inset(0)}}
+@keyframes aerial-view {from {opacity:.15;scale:1.1}}
+@keyframes locate {from {opacity:0;scale:.7;translate:0 .6em}}
+@keyframes point-out {from {opacity:0;translate:-.38em .38em}}

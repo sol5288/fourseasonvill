@@ -10,10 +10,7 @@ services:
       DOMAIN: ${DOMAIN}
       EMAIL: ${EMAIL}
     volumes:
-      - ./index.html:/srv/index.html:ro
-      - ./css:/srv/css:ro
-      - ./js:/srv/js:ro
-      - ./images:/srv/images:ro
+      - ./public:/srv:ro
       - ./Caddyfile:/etc/caddy/Caddyfile:ro
       - caddy_data:/data
       - caddy_config:/config
