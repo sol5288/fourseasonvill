@@ -282,7 +282,7 @@ function showField(next) {
   fieldImage.alt = item.caption;
   one('.field-caption .count').textContent = two(index + 1)+' / '+two(fieldPhotos.length);
   one('.field-label').textContent = item.caption;
-  fade(fieldImage);
+  if (!fieldOpen.classList.contains('is-loading')) fade(fieldImage);
 }
 function preloadField() {
   preload(fieldPhotos[mod(fieldIndex + 1, fieldPhotos.length)].src, fieldPhotos[mod(fieldIndex - 1, fieldPhotos.length)].src);
@@ -335,7 +335,7 @@ function changeView(next, original = false) {
     if (selection === plans && level !== viewing) showPlan(viewing, false);
     if (selection === fieldPhotos) showField(viewing);
   }
-  fade(large);
+  if (!zoomFrame.classList.contains('is-loading')) fade(large);
 }
 function openViewer(items, index, sync = false, original = false) {
   selection = items;
