@@ -145,7 +145,7 @@ function showPhoto(next, animate = true) {
   categories.forEach(tab => pressed(tab, tab.dataset.room === image.room));
   stage.src = image.src;
   settle(stage);
-  preload(photos[mod(currentPhoto + 2, photos.length)].src, photos[mod(currentPhoto - 2, photos.length)].src);
+  if (animate) preload(photos[mod(currentPhoto + 2, photos.length)].src, photos[mod(currentPhoto - 2, photos.length)].src);
   stage.alt = image.caption + ' 연출 사진';
   one('.photo-open').setAttribute('aria-label', image.caption + ' 원본 사진 보기');
   one('.caption').textContent = image.caption;

@@ -9,7 +9,7 @@ const showNotice = (() => {
   const plus = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16"/><path class="notice-vertical" d="M12 4v16"/></svg>';
   const restore = icon('M4 9h5V4m6 0v5h5m0 6h-5v5m-6 0v-5H4');
   const mark = window.makeBulletins
-    ? '<img class="notice-mark" src="assets/heritage/logo-transparent.png" alt="">'
+    ? '<img class="notice-mark" src="assets/heritage/logo-transparent.webp" alt="">'
     : '<img class="notice-mark" src="assets/mark.svg" alt="">';
   const handset = '<svg viewBox="0 0 24 24" role="img" aria-label="📞"><path d="M7.5 3H4a1.5 1.5 0 0 0-1.5 1.7c1 8.5 8.3 15.8 16.8 16.8A1.5 1.5 0 0 0 21 20v-3.5L16 14l-2.1 2.1a16.5 16.5 0 0 1-6-6L10 8Z"/></svg>';
   const direct = `${handset} 주택사업부 직통번호: <b>266-9970</b>`;

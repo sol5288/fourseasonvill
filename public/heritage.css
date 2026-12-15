@@ -5,7 +5,7 @@
   flex:none;
   overflow:hidden;
   position:relative;
-  background:var(--paper) url("assets/heritage/logo-transparent.png") center 35% / 177% auto no-repeat;
+  background:var(--paper) url("assets/heritage/logo-transparent.webp") center 35% / 177% auto no-repeat;
   border-radius:4px;
 }
 .mast .house-seal { background-image:none; }
